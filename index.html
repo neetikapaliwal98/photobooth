@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- The page is not allowed to send data anywhere: no fetch, no uploads, no forms. -->
+  <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; object-src 'none'">
+  <title>Photo booth</title>
+  <meta name="description" content="Four poses, one vintage photo strip. Your photos never leave your device.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23b3102f'/%3E%3Cpath d='M16 26C3 17 6 7 12 8c2 0 4 2 4 4 0-2 2-4 4-4 6-1 9 9-4 18z' fill='%23fff4e0'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="stage" id="stage" data-screen="home">
+    <div class="room">
+
+      <!-- 1. the machine -->
+      <section class="screen home" aria-label="Photo booth">
+        <div class="decor" id="decor" aria-hidden="true"></div>
+        <div class="machine">
+          <div class="marquee">
+            <i class="bulbs top"></i>
+            <h1 class="neon">PHOTO</h1>
+            <i class="bulbs bottom"></i>
+          </div>
+          <div class="cabinet">
+            <div class="doorway" aria-hidden="true">
+              <div class="stool"></div>
+              <div class="curtain"></div>
+              <div class="rod"></div>
+            </div>
+            <div class="side">
+              <canvas id="sample" width="200" height="560" aria-hidden="true"></canvas>
+              <p>4 poses<br>1 strip</p>
+            </div>
+          </div>
+          <div class="console">
+            <button class="start" id="start" type="button">start</button>
+            <p>your pics never leave your device</p>
+            <div class="coin" aria-hidden="true"></div>
+          </div>
+          <div class="feet" aria-hidden="true"><i></i><i></i></div>
+        </div>
+      </section>
+
+      <!-- 2. inside the booth -->
+      <section class="screen shoot" aria-label="Camera">
+        <div class="drape left" aria-hidden="true"></div>
+        <div class="drape right" aria-hidden="true"></div>
+        <div class="valance" aria-hidden="true"></div>
+        <div class="lamps" id="lamps" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <div class="finder">
+          <video id="video" playsinline muted autoplay></video>
+          <div class="count" id="count" aria-hidden="true"></div>
+          <div class="card" id="card" hidden>
+            <h2 id="cardTitle"></h2>
+            <p id="cardText"></p>
+            <button class="pill primary" id="cardGo" type="button"></button>
+          </div>
+        </div>
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+        <button class="pill back" id="back" type="button">leave booth</button>
+      </section>
+
+      <!-- 3. the print -->
+      <section class="screen result" aria-label="Your photo strip">
+        <div class="printer">
+          <div class="slot" aria-hidden="true"></div>
+          <div class="chute">
+            <canvas id="strip" width="900" height="2800" role="img" aria-label="Your photo strip"></canvas>
+          </div>
+        </div>
+        <div class="panel" id="panel">
+          <h2 id="resultTitle">printing…</h2>
+          <div class="styles" id="styles" role="group" aria-label="Strip style"></div>
+          <div class="tray" id="tray" role="group" aria-label="Stickers"></div>
+          <div class="edit" id="edit">
+            <span class="hint" id="hint">tap or drag a sticker onto your strip</span>
+            <button type="button" data-edit="smaller" aria-label="Make sticker smaller">−</button>
+            <button type="button" data-edit="bigger" aria-label="Make sticker bigger">+</button>
+            <button type="button" data-edit="turn" aria-label="Turn sticker">↻</button>
+            <button type="button" data-edit="remove">remove</button>
+          </div>
+          <div class="actions">
+            <button class="pill primary" id="download" type="button">download PNG</button>
+            <button class="pill" id="retake" type="button">retake</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <canvas class="ball" id="ball" width="300" height="300" aria-hidden="true"></canvas>
+
+    <div class="flash" id="flash" aria-hidden="true"></div>
+
+    <nav class="record" aria-label="Screen recording modes">
+      <button type="button" data-ratio="16:9" title="Full screen 16:9 (press R)">16:9</button>
+      <button type="button" data-ratio="9:16" title="Full screen 9:16 for reels (press V)">9:16</button>
+    </nav>
+    <button type="button" class="exit" id="exit" aria-label="Exit recording mode">×</button>
+  </main>
+
+  <!-- optional: your own stickers and frames, not committed to git -->
+  <script src="my-stickers/pack.js"></script>
+  <script src="js/art.js"></script>
+  <script src="js/sound.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
